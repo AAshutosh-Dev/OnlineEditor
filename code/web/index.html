@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11131a">
+    <title>Frame Story — Image Short Maker</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Frame Story home">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          <span>FRAME <span class="brand-light">STORY</span></span>
+        </a>
+        <span class="local-badge"><span aria-hidden="true"></span> Your media stays on this device</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div>
+            <p class="eyebrow">PHOTO-TO-SHORT STUDIO</p>
+            <h1>Make a little story.</h1>
+            <p class="intro-copy">Arrange your photos, add motion and captions, then export a short video.</p>
+          </div>
+          <label class="button button-primary upload-top" for="image-files">
+            <span aria-hidden="true">＋</span> Add photos
+          </label>
+        </section>
+
+        <div class="editor-grid">
+          <aside class="panel photo-panel" aria-label="Your photos">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">YOUR STORY</p>
+                <h2>Photos <span id="photo-count" class="count">0</span></h2>
+              </div>
+              <label class="icon-button" for="image-files" aria-label="Add photos" title="Add photos">＋</label>
+            </div>
+            <input id="image-files" class="visually-hidden" type="file" accept="image/*" multiple>
+            <div id="drop-zone" class="drop-zone">
+              <span class="drop-icon" aria-hidden="true">↥</span>
+              <strong>Drop photos here</strong>
+              <span>or <label for="image-files" class="text-link">browse files</label></span>
+              <small>JPG, PNG, WebP · up to 20 photos</small>
+            </div>
+            <ol id="photo-list" class="photo-list" aria-label="Photo sequence"></ol>
+            <p class="panel-footnote">Use the arrows to set the order. Add a caption to each photo.</p>
+          </aside>
+
+          <section class="preview-column" aria-label="Video preview">
+            <div class="preview-heading">
+              <div>
+                <p class="eyebrow">LIVE PREVIEW</p>
+                <h2 id="project-title-display">Your photo story</h2>
+              </div>
+              <span class="format-chip" id="format-label">9:16 VERTICAL</span>
+            </div>
+            <div class="preview-stage">
+              <canvas id="preview-canvas" width="720" height="1280" aria-label="Animated video preview"></canvas>
+              <span id="empty-hint" class="empty-hint">Add photos to see your story</span>
+            </div>
+            <div class="transport">
+              <button id="play-button" class="button button-play" type="button" disabled>
+                <span id="play-icon" aria-hidden="true">▶</span><span id="play-label">Preview</span>
+              </button>
+              <input id="scrubber" class="scrubber" type="range" min="0" max="1000" value="0" aria-label="Preview position" disabled>
+              <span id="time-label" class="time-label">0:00 / 0:00</span>
+            </div>
+          </section>
+
+          <aside class="panel settings-panel" aria-label="Video settings">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">MAKE IT YOURS</p>
+                <h2>Settings</h2>
+              </div>
+              <span class="settings-spark" aria-hidden="true">✦</span>
+            </div>
+
+            <label class="field-label" for="project-title">Project name</label>
+            <input id="project-title" class="text-input" type="text" maxlength="60" value="My photo story" autocomplete="off">
+
+            <label class="field-label" for="aspect-ratio">Video format</label>
+            <select id="aspect-ratio" class="text-input">
+              <option value="vertical">Vertical · Shorts / Reels / TikTok</option>
+              <option value="square">Square</option>
+              <option value="landscape">Landscape · YouTube</option>
+            </select>
+
+            <label class="field-label" for="duration">Seconds per photo</label>
+            <div class="duration-control">
+              <input id="duration" type="range" min="2" max="8" step="0.5" value="3.5">
+              <output id="duration-output" for="duration">3.5 sec</output>
+            </div>
+            <p class="field-hint">Photos gently zoom and crossfade into each other.</p>
+
+            <div class="field-divider"></div>
+            <label class="field-label" for="motion-effect">Photo motion</label>
+            <select id="motion-effect" class="text-input">
+              <option value="zoom">Gentle zoom</option>
+              <option value="spin">Spin</option>
+              <option value="rotate">Rotate</option>
+              <option value="pulse">Pulse</option>
+              <option value="none">Still</option>
+            </select>
+
+            <label class="field-label" for="video-effect">Video effect</label>
+            <select id="video-effect" class="text-input">
+              <option value="none">None</option>
+              <option value="vhs">VHS tape</option>
+              <option value="glitch">Glitch</option>
+            </select>
+
+            <label class="field-label" for="color-look">Color look</label>
+            <select id="color-look" class="text-input">
+              <option value="original">Original</option>
+              <option value="bold-blue">Bold &amp; Blue</option>
+              <option value="vlogger">Vibrant Vlogger</option>
+              <option value="orange-teal">Orange &amp; Teal</option>
+            </select>
+
+            <label class="field-label" for="contrast">Contrast</label>
+            <div class="duration-control">
+              <input id="contrast" type="range" min="70" max="150" step="5" value="100">
+              <output class="contrast-value" id="contrast-output" for="contrast">100%</output>
+            </div>
+
+            <div class="field-divider"></div>
+            <label class="field-label" for="music-file">Background music <span class="optional">OPTIONAL</span></label>
+            <label class="music-picker" for="music-file">
+              <span class="music-icon" aria-hidden="true">♫</span>
+              <span id="music-name">Choose an audio file</span>
+              <span class="music-browse">Browse</span>
+            </label>
+            <input id="music-file" class="visually-hidden" type="file" accept="audio/*">
+            <p class="field-hint">Music is mixed into the exported video.</p>
+
+            <div class="export-card">
+              <div class="export-title"><span aria-hidden="true">✦</span> Ready to share?</div>
+              <p>Export your story as a video file.</p>
+              <button id="export-button" class="button button-export" type="button" disabled>
+                <span aria-hidden="true">↓</span> Export video
+              </button>
+              <a id="download-link" class="download-link" hidden>Download video</a>
+              <p class="export-note">WebM video · created in your browser</p>
+            </div>
+          </aside>
+        </div>
+
+        <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+        <audio id="music-audio" preload="metadata"></audio>
+      </main>
+    </div>
+  </body>
+</html>
